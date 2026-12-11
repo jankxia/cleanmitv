@@ -705,11 +705,13 @@ adb install tvhome-v2.8.4-quiz-time-signed.apk
 
 ```bash
 cd launcher
-# 通用包名（com.gathin.tvhome）
+# 默认就是 com.ts.launcher（小米 OS3 白名单包名），不带参数直接出包
 ./gradlew assembleRelease testReleaseUnitTest lintRelease
-# 国行小米 OS3（需要白名单包名）
-./gradlew assembleRelease -PlauncherApplicationId=com.ts.launcher
+# 想要上游通用包名时显式指定
+./gradlew assembleRelease -PlauncherApplicationId=com.gathin.tvhome
 ```
+
+包名只影响 `applicationId`，Java 命名空间仍是 `com.gathin.tvhome`；`launcher/build-and-install.ps1` 与 `.sh` 里的安装目标也默认按 `com.ts.launcher` 走。注意漏传参数不会报错，只会悄悄换成默认包名——一旦和电视上已装的包名不一致，安装就变成新增一个应用而不是升级。
 
 底栏顺序、隐藏应用、HDMI 映射等设置都在 [`launcher/app/src/main/res/values/config.xml`](launcher/app/src/main/res/values/config.xml)，可以按自己的电视修改。
 

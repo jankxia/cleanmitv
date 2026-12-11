@@ -130,7 +130,7 @@ tools/disable.sh examples/xiaomi-mi-tv-4a/debloat.txt
 
 ### 3. 编译和安装桌面
 
-桌面使用 Java 和 AndroidX RecyclerView，应用包名为 `com.gathin.tvhome`。编译需要 JDK 17、Android SDK Platform 34 和 Build Tools 34.0.0。macOS 可安装：
+桌面使用 Java 和 AndroidX RecyclerView，默认应用包名为 `com.ts.launcher`（小米 OS3 白名单包名，Java 命名空间仍是 `com.gathin.tvhome`），可用 `-PlauncherApplicationId=` 改成别的包名。编译需要 JDK 17、Android SDK Platform 34 和 Build Tools 34.0.0。macOS 可安装：
 
 ```bash
 brew install openjdk@17 android-commandlinetools

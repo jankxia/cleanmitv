@@ -51,11 +51,11 @@ After inspecting the new screen, select and verify Home:
 
 The expected component is `com.ts.launcher/com.gathin.tvhome.MainActivity`. The Java
 namespace stays `com.gathin.tvhome`, so `com.ts.launcher/.MainActivity` is incorrect.
-The normal install/theme/restore scripts still target `com.gathin.tvhome`; use these
-manual commands for this build. Its optional theme overlay belongs in
-`/sdcard/Android/data/com.ts.launcher/files/config.json`. The original installation and
-its configuration remain separate. Without the Gradle property, builds retain the
-standard application ID.
+Since the default application ID became `com.ts.launcher`, the normal
+install/theme/restore scripts target this build directly; the manual commands below
+remain for a build made with `-PlauncherApplicationId=com.gathin.tvhome`. Its optional
+theme overlay belongs in `/sdcard/Android/data/com.ts.launcher/files/config.json`. The
+original installation and its configuration remain separate.
 
 ## Validation and recovery
 

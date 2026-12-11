@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       launcherApplicationId:
-        description: 'Package name override for MiTV OS3/OS2 allowlist builds (e.g. com.ts.launcher). Leave empty for the default com.gathin.tvhome.'
+        description: 'Package name override. Leave empty for the default com.ts.launcher (the MiTV OS3 allowlisted name); pass com.gathin.tvhome for the upstream identity.'
         required: false
         default: ''
         type: string
