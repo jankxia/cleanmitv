@@ -78,7 +78,7 @@
 
     <!-- Where "版本更新" points when nothing was saved from the settings row or the web form.
          The release asset keeps the same URL across rebuilds of this version. -->
-    <string name="update_url_default" translatable="false">https://github.com/jankxia/cleanmitv/releases/download/v2.9.6-quiz-pack/tvhome-v2.9.6-quiz-pack-signed.apk</string>
+    <string name="update_url_default" translatable="false">https://github.com/jankxia/cleanmitv/releases/download/v2.9.7-quiz-pack/tvhome-v2.9.7-quiz-pack-signed.apk</string>
 
     <!-- Tiles that open a screen of the app instead of its start screen: "package=action", sent to that package.
          A tile whose action no longer resolves opens the app normally. MagentaTV's program guide:
