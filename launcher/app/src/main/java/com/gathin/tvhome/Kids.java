@@ -451,6 +451,8 @@ public final class Kids {
         saveUsage(new Usage(0, 0, 0, allowUntil));
         ledger.roll(day);
         ledger.save(app);
+        // The question bank wipes its per-question right/wrong and seen lists on the same new day.
+        KidsBank.rollDay(app);
     }
 
     private static void saveUsage(Usage u) {

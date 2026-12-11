@@ -33,7 +33,8 @@ import java.util.Set;
  *
  * <p>Progress lives in its own preferences: how often each id was right or wrong, and which were
  * asked today. A round prefers questions not answered today, then ones never answered right - which
- * is the whole of the spaced repetition worth having with a hundred questions.
+ * is the whole of the spaced repetition worth having with a hundred questions. Every count starts
+ * over at midnight: the bank is wiped on a new day, so yesterday's right/wrong never carries over.
  */
 public final class KidsBank {
 
@@ -188,6 +189,7 @@ public final class KidsBank {
      * the rest of its stage, then to the whole bank, so a thin year can never leave the round empty.
      */
     public static List<Q> pick(Context c, int n, String stage, Set<Integer> grades, Set<String> subjects) {
+        rollDay(c);
         List<Q> pool = stagePool(c, stage, grades, subjects);
         if (pool.isEmpty()) pool = stagePool(c, stage, null, subjects);
         if (pool.isEmpty()) pool = everyPool(c, subjects);
@@ -267,6 +269,21 @@ public final class KidsBank {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** Today's date cached so the bank is wiped once per day, not on every read. */
+    private static String bankDay = "";
+
+    /**
+     * A new day: yesterday's per-question right/wrong counts, the seen list and the last round are
+     * all gone. Called on init and again before any pick or record, so an app left running past
+     * midnight still starts the day fresh.
+     */
+    public static void rollDay(Context c) {
+        String today = Kids.day();
+        if (today.equals(bankDay)) return;
+        bankDay = today;
+        prefs(c).edit().clear().apply();
+    }
+
     public static int right(Context c, String id) {
         return prefs(c).getInt("r_" + id, 0);
     }
@@ -277,6 +294,7 @@ public final class KidsBank {
 
     /** Marks the answer; returns how many wrong in a row since the pool last paid out. */
     public static void record(Context c, String id, boolean correct, String today) {
+        rollDay(c);
         SharedPreferences.Editor e = prefs(c).edit();
         if (correct) e.putInt("r_" + id, right(c, id) + 1);
         else e.putInt("w_" + id, wrong(c, id) + 1);

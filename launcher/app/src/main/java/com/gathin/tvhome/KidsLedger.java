@@ -9,8 +9,8 @@ import android.content.SharedPreferences;
  *
  * <p>The day's quota in {@link Kids.Usage} is what the parent set; this is the top-up on it. A
  * millisecond watched comes off {@link #creditMs} first and only the rest counts against the
- * quota, so a round really does buy time. Credit and rounds are per day; the practice pool carries
- * over, which is the point of it.
+ * quota, so a round really does buy time. Everything here is per day: credit, rounds, the practice
+ * pool and the streak count are all wiped at midnight, like the right and wrong tallies.
  */
 public final class KidsLedger {
 
@@ -51,12 +51,14 @@ public final class KidsLedger {
                 .apply();
     }
 
-    /** A new day: yesterday's credit and rounds are gone, the practice pool stays. */
+    /** A new day: yesterday's credit, rounds, right/wrong, practice pool and streak are all gone. */
     public void roll(String today) {
         if (today == null || today.equals(day)) return;
         day = today;
         creditMs = 0;
         roundsToday = 0;
+        extraPool = 0;
+        wrongSince = 0;
         rightToday = 0;
         wrongToday = 0;
     }

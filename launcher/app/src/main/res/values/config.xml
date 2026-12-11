@@ -64,10 +64,9 @@
     <string name="live_tv_input_id" translatable="false"></string>
 
     <!-- The question pack manifest: {"version": "...", "files": [{"name", "url", "sha256"}]}.
-         Point it at the OpenList folder in front of the Quark drive; the LAN address is used
-         because the TV sits on the same network as the OpenList box and the WAN reverse proxy
-         drops long reads. Empty keeps the bundled per-grade files. -->
-    <string name="quiz_pack_url" translatable="false">http://192.168.1.24:5244/p/%E5%A4%B8%E5%85%8B/CleanMiTV/quiz/index.json</string>
+         Served straight from the NAS writer's local quiz-edit folder over LAN (port 8122), so the
+         pack no longer depends on the OpenList Quark mount. Empty keeps the bundled per-grade files. -->
+    <string name="quiz_pack_url" translatable="false">http://192.168.1.24:8122/quiz/index.json</string>
 
     <!-- The same manifest mirrored on GitHub, for anyone whose OpenList box is not on the TV's
          network, or who runs this build without a Quark account. Tried last: a TV on a bare link
